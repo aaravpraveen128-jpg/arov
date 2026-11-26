@@ -1,0 +1,1390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087b45">
+<title>Arovyne| Your Daily Health Companion</title>
+<style>
+:root{--reen:#087b45;--green2:#0b9656;--deep:#075333;--mint:#e9f7ef;--mint2:#f4fbf6;--ink:#18372a;--muted:#687c70;--line:#dcebe1;--white:#fff;--shadow:0 12px 34px rgba(16,75,43,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7fbf8;color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,gselect{font:inherit}button{cursor:pointer}
+.topline{height:7px;background:linear-gradient(90deg,var(--deep),#18a765)}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1160px;margin:auto;padding:12px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.35rem;letter-spacing:-.7px;color:var(--deep);white-space:nowrap}
+.logo-mark{width:36px;height:36px;border-radius:11px;background:var(--green);color:white;display:grid;place-items:center;font-size:24px;line-height:1}
+nav{display:flex;align-items:center;gap:5px;flex-wrap:wrap}nav a{color:#355b46;text-decoration:none;font-size:.88rem;font-weight:700;padding:8px 11px;border-radius:9px}nav a:hover{background:var(--mint)}
+main{max-width:1160px;margin:30px auto 70px;padding:0 22px}
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.4fr .8fr;gap:28px;align-items:center;padding:clamp(26px,5vw,52px);border:1px solid #d6ebdc;border-radius:26px;background:radial-gradient(circle at 90% 20%,#d4f2df 0,transparent 35%),linear-gradient(120deg,#eaf8ef,#fff 75%);box-shadow:var(--shadow)}
+.eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:1.7px;color:var(--green);font-weight:900}
+h1{font-size:clamp(2.35rem,5vw,4.1rem);line-height:1.03;letter-spacing:-2.3px;color:var(--deep);margin:12px 0 16px}
+.hero p{max-width:700px;color:#536d5e;font-size:1.02rem}
+.hero-art{min-height:220px;border:1px solid #d7ebde;border-radius:22px;background:rgba(255,255,255,.82);display:grid;place-items:center;text-align:center;padding:22px}
+.SVG{width:112px;height:112px;border-radius:34px;background:var(-white);display:grid;place-items:center;color:var(--green);font-size:78px;font-weight:300;line-height:1}
+.hero-art strong{display:block;color:var(--deep);font-size:1.15rem;margin-top:12px}
+.hero-art span{color:var(--muted);font-size:.88rem}
+.btn{border:0;border-radius:11px;padding:11px 16px;background:var(--green);color:#fff;font-weight:800;box-shadow:0 5px 12px #087b4520;transition:.15s}
+.btn:hover{background:var(--deep);transform:translateY(-1px)}.btn.alt{background:#fff;color:var(--deep);border:1px solid var(--line);box-shadow:none}.btn.danger{background:#fff0ef;color:#a3342a;border:1px solid #f4d3cf;box-shadow:none}.btn.small{padding:7px 10px;font-size:.8rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+#notice{margin-top:12px;color:var(--deep);font-size:.88rem;min-height:22px}
+.section{margin-top:34px;scroll-margin-top:92px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:15px}
+h2{font-size:1.65rem;letter-spacing:-.6px;color:var(--deep);margin:0}
+h3{font-size:1.04rem;color:var(--deep);margin:0 0 8px}
+.muted{color:var(--muted);font-size:.9rem;margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:21px;box-shadow:var(--shadow)}
+.card-top{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.card-icon{width:38px;height:38px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:19px}
+label{display:block;font-weight:750;font-size:.86rem;color:#365b46;margin:12px 0 5px}
+input,select{width:100%;border:1px solid #cfe1d4;border-radius:10px;background:#fff;padding:11px 12px;color:var(--ink);min-height:44px}
+input:focus,select:focus{outline:3px solid #087b4520;border-color:var(--green)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:.82rem;color:var(--muted);margin:6px 0}
+.preview{display:flex;align-items:center;gap:12px;margin-top:9px;color:var(--muted);font-size:.82rem}
+.preview img{width:58px;height:58px;border-radius:10px;object-fit:cover;display:none;border:1px solid var(--line)}
+.list{display:grid;gap:10px;margin-top:14px}
+.entry{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fbfefc}
+.entry-main{display:flex;align-items:center;gap:10px;min-width:0}
+.entry img{width:46px;height:46px;object-fit:cover;border-radius:9px}
+.entry strong{display:block;overflow-wrap:anywhere}.entry small{display:block;color:var(--muted);font-size:.8rem}
+.empty{padding:17px;border:1px dashed #c9ddcf;border-radius:12px;color:var(--muted);text-align:center;font-size:.9rem}
+.callout{margin-top:14px;padding:13px 15px;border-radius:12px;background:var(--mint2);border:1px solid var(--line);color:#476452;font-size:.86rem}
+.habit{display:flex;align-items:flex-start;gap:11px;padding:12px;border:1px solid var(--line);border-radius:12px}
+.habit input{width:19px;height:19px;min-height:0;margin:3px 0 0;accent-color:var(--green)}
+.habit.done strong{text-decoration:line-through;color:#7a8b80}
+.topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.topic{padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow)}
+.topic p{font-size:.88rem;color:#5a7062;margin:6px 0 0}
+.topic .emoji{font-size:1.35rem;margin-bottom:7px}
+.safety{border-left:4px solid var(--green);background:#eff8f2;padding:15px 17px;border-radius:10px;color:#365b46;font-size:.9rem;margin-top:16px}
+footer{padding:27px 20px;text-align:center;background:white;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem}
+@media(max-width:800px){.nav{align-items:flex-start;flex-direction:column}nav{width:100%}.hero{grid-template-columns:1fr}.hero-art{min-height:175px}.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){main{padding:0 14px;margin-top:17px}.nav{padding:10px 15px}.grid,.topic-grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.entry{align-items:flex-start}.hero{padding:25px 20px}h1{letter-spacing:-1.5px}}
+
+.tracker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.metric{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.metric .metric-icon{font-size:1.35rem}.metric strong{display:block;color:var(--deep);font-size:1.75rem;line-height:1.2;margin:6px 0 2px;font-variant-numeric:tabular-nums}.metric small{color:var(--muted)}
+.progress{height:9px;border-radius:99px;background:#e7f1ea;overflow:hidden;margin:10px 0 5px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),#39b879);border-radius:99px;transition:width .2s}
+.tracker-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tracker-controls input{max-width:145px}
+@media(max-width:760px){.tracker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.tracker-grid{grid-template-columns:1fr}}
+.medicine-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.medicine-popup-overlay[hidden] {
+  display: none;
+}
+
+.medicine-popup {
+  width: 100%;
+  max-width: 400px;
+  padding: 30px 24px;
+  text-align: center;
+  background: white;
+  border-radius: 22px;
+  box-shadow: 0 15px 50px rgba(0,0,0,.2);
+  animation: popupShow .3s ease;
+}
+
+.popup-icon {
+  font-size: 55px;
+  margin-bottom: 12px;
+}
+
+.medicine-popup h2 {
+  margin-bottom: 12px;
+  color: #075333;
+}
+
+.medicine-popup p {
+  color: #536d5e;
+  font-size: 17px;
+  margin-bottom: 22px;
+}
+
+@keyframes popupShow {
+  from {
+    opacity: 0;
+    transform: scale(.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.search-section {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+#healthSearch {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #087b45;
+  border-radius: 12px;
+  font-size: 16px;
+  outline: none;
+}
+
+#healthSearch:focus {
+  #healthSearch:focus {
+  box-shadow: 0 0 0 3px #087b4525;
+}
+
+#suggestions div {
+  padding: 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+#suggestions div:hover {
+  background: #e9f7ef;
+}
+  box-shadow: 0 0 0 3px #087b4525;
+}
+.water-tracker {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 25px;
+  text-align: center;
+  background: #6eb2d4;
+  border: 1px solid #8bd5f5;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px #00000010;
+}
+
+.water-tracker h2 {
+  color: #087baf;
+}
+
+.water-tracker button {
+  padding: 12px 20px;
+  margin: 8px;
+  border: none;
+  border-radius: 10px;
+  background: #078bc1;
+  color: white;
+  cursor: pointer;
+}
+
+.water-tracker button:hover {
+  background: #056b96;
+}
+</style>
+<style>
+#saveMedicine,
+#addHabit {
+  background: #16a34a !important;
+  color: white !important;
+  border: none !important;
+}
+</style>
+<style>
+.logo {
+  color: #16a34a !important;
+}
+</style>
+<style>
+  .checklist-icon {
+  color: #16a34a !important;
+}
+</style>
+<style>
+</style>
+<style>
+.logo-mark,
+<style>
+.logo-icon,
+.logo .icon {
+  background: #16a34a !important;
+  color: green !important;
+  fill: #16a34a !important;
+}
+</style>
+</style>
+<style>
+#closeMedicinePopup {
+  background: #16a34a !important;
+  color: white !important;
+  border: none !important;
+}
+
+#closeMedicinePopup:hover {
+  background: #087b45 !important;
+}
+</style>
+<style>
+/* Add Medicine Reminder button */
+button[onclick*="Medicine"],
+#addMedicine,
+#saveMedicine {
+  background-color: #16a34a !important;
+  color: white !important;
+  border: none !important;
+}
+
+button[onclick*="Medicine"]:hover,
+#addMedicine:hover,
+#saveMedicine:hover {
+  background-color: #087b45 !important;
+}
+</style>
+<style>
+  /* AROVYNE DARK THEME */
+
+body.dark-mode {
+  background: #101b17 !important;
+  color: #f1f5f2 !important;
+}
+
+body.dark-mode header,
+body.dark-mode footer {
+  background: #192820 !important;
+  color: white !important;
+}
+
+body.dark-mode .hero,
+body.dark-mode .hero-art,
+body.dark-mode .card,
+body.dark-mode .topic,
+body.dark-mode .entry,
+body.dark-mode .metric,
+body.dark-mode .medicine-popup,
+body.dark-mode .callout,
+body.dark-mode .safety {
+  background: #192820 !important;
+  color: #f1f5f2 !important;
+  border-color: #345342 !important;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode p,
+body.dark-mode label,
+body.dark-mode nav a,
+body.dark-mode strong {
+  color: #e0eee5 !important;
+}
+
+body.dark-mode input,
+body.dark-mode select {
+  background: #24372c !important;
+  color: white !important;
+  border-color: #45634f !important;
+}
+</style>
+</style>
+<style>
+.logo {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.logo-mark {
+  display: flex !important;
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  background: #16a34a !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 14px !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.logo span {
+  display: inline-block !important;
+  color: #16a34a !important;
+  visibility: visible !important;
+}
+</style>
+<style>
+.logo-mark {
+  background: #e9f7ef !important;
+}
+
+.logo-mark svg path {
+  stroke: #16a34a !important;
+}
+</style>
+</head>
+</head>
+<body>
+<div class="topline"></div>
+<header><div class="nav">
+  <div class="logo">
+  <div class="logo-mark">
+    <svg viewBox="0 0 100 100" width="100%" height="100%"
+         fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 85 C38 73 12 55 12 34 C12 12 39 8 50 29 C61 8 88 12 88 34 C88 55 62 73 50 85Z"
+        stroke="white" stroke-width="5"/>
+      <path d="M4 49 H28 L38 49 L45 32 L54 66 L64 43 L70 49 H96"
+        stroke="white" stroke-width="4"
+        stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <span>Arovyne</span>
+</div>
+  <nav aria-label="Main navigation">
+    <a href="#medicine">Medicine</a><a href="#routine">Daily routine</a><a href="#activity"> </a><a href="#hygiene">Hygiene</a><a href="#library">Health library</a>
+    <div class="theme-settings">
+  <label for="themePreference">🎨 Appearance</label>
+  <select id="themePreference">
+    <option value="light">☀️ Light Mode</option>
+    <option value="dark">🌙 Dark Mode</option>
+    <option value="system">💻 System Default</option>
+  </select>
+</div>
+  </nav>
+</div></header>
+<main>
+<section class="search-section">
+  <h2>🔍 Find Health Topics</h2>
+
+  <input
+    type="text"
+    id="healthSearch"
+    placeholder="Search health topics..."
+    autocomplete="off"
+  />
+
+  <div id="suggestions"></div>
+
+  <p id="noResults" style="display:none;">
+    No topics found. Try another keyword.
+  </p>
+</section>
+<section class="hero" aria-labelledby="welcome-title">
+  <div>
+    <div class="eyebrow">Your daily health companion</div>
+    <h1 id="welcome-title">A little reminder.<br>A healthier day.</h1>
+    <p>Arovyne helps you remember the everyday steps that support your wellbeing. Keep track of doctor-prescribed medicines, regular meals, water, fruit breaks and bedtime in one simple place. Explore practical hygiene guidance and clear introductory health information, too. No account or registration is needed. Your reminders are saved in this browser on this device.</p>
+    <div class="actions">
+  <a class="btn" href="#medicine"
+     style="text-decoration:none; background:#16a34a !important; color:white !important; border:none;">
+     ＋ Add medicine reminder
+  </a>
+  <button class="btn alt" id="notifyBtn" type="button">Enable browser alerts</button>
+</div>
+    <div id="notice" role="status" aria-live="polite"></div>
+  </div>
+  <div class="hero-art"><div><div class="big-cross">
+  <svg viewBox="0 0 100 100" width="100%" height="100%"
+       fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 85 C38 73 12 55 12 34 C12 12 39 8 50 29 C61 8 88 12 88 34 C88 55 62 73 50 85Z"
+      stroke="white" stroke-width="5"/>
+    <path d="M4 49 H28 L38 49 L45 32 L54 66 L64 43 L70 49 H96"
+      stroke="white" stroke-width="4"
+      stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</div><strong>Care, made easier.</strong><span>Medicine • Meals • Water • Rest</span></div></div>
+</section>
+
+<section class="section" id="medicine">
+  <div class="section-head"><div><h2>Medicine reminders</h2><p class="muted">Keep the schedule your doctor or pharmacist has given you.</p></div></div>
+  <div class="grid">
+    <div class="card">
+      <div cor="medName">Medicine name *</label><input id="medName" maxlength="80" placeholder="e.g. Medicine name">
+      <label for="medPlass="card-top"><div class="card-icon">💊</div><div><h3>Add a medicine</h3><p class="muted">Add its name and reminder time.</p></div></div>
+      <label fhoto">Medicine photo (optional)</label><input id="medPhoto" type="file" accept="image/*">
+      <div class="preview"><img id="photoPreview" alt="Selected medicine photo preview"><span id="photoText">A small photo can help identify the medicine.</span></div>
+      <div class="row"><div><label for="medTime">Time *</label><input id="medTime" type="time" value="08:00"></div><div><label for="medPeriod">AM / PM</label><select id="medPeriod"><option>AM</option><option>PM</option></select></div></div>
+      <label for="medNote">Note (optional)</label><input id="medNote" maxlength="120" placeholder="e.g. Follow prescription instructions">
+      <div class="actions"><button class="btn" id="saveMedicine" type="button">Save reminder</button></div>
+    </div>
+    <div class="card">
+      <div class="card-top"><div class="card-icon">⏰</div><div><h3>Your medicine schedule</h3><p class="muted">Saved reminders for this browser.</p></div></div>
+      <div id="medicineList" class="list"><div class="empty">No medicine reminders yet. Add one to get started.</div></div>
+      <div class="callout"><strong>Reminder note:</strong> Keep this webpage open and allow browser notifications for alerts. Browser reminders may not run if Chrome is closed, the device sleeps or the page is suspended.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="routine">
+  <div class="section-head"><div><h2>Food, water & sleep</h2><p class="muted">Build a gentle routine around the times that work for you.</p></div></div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-top"><div class="card-icon">🥗</div><div><h3>Add a daily habit</h3><p class="muted">Choose a habit and set its reminder time.</p></div></div>
+      <label for="habitChoice">Habit</label><select id="habitChoice"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Drink water</option><option>Eat fruit</option><option>Start bedtime routine</option><option>Wake-up time</option><option>Custom habit</option></select>
+      <div id="customWrap" hidden><label for="customHabit">Custom habit name</label><input id="customHabit" maxlength="70" placeholder="Type your habit"></div>
+      <div class="row"><div><label for="habitTime">Time *</label><input id="habitTime" type="time" value="09:00"></div><div><label for="habitPeriod">AM / PM</label><select id="habitPeriod"><option>AM</option><option>PM</option></select></div></div>
+      <div class="actions"><button class="btn" id="addHabit" type="button">Add habit reminder</button></div>
+    </div>
+    <div class="card">
+      <div class="card-top"><div class="card-icon checklist-icon">✓</div></div><div><h3>Today's checklist</h3><p class="muted" id="todayLabel"></p></div></div>
+      <div id="habitList" class="list"><div class="empty">No habits added yet.</div></div>
+      <p class="hint">Tick each habit when you have completed it. Completion status starts fresh each new day.</p>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="section" id="hygiene">
+  <div class="section-head"><div><h2>Health & hygiene basics</h2><p class="muted">Simple habits for everyday cleanliness and confidence.</p></div></div>
+  <div class="topic-grid">
+    <article class="topic"><div class="emoji">🧼</div><h3>Wash your hands</h3><p>Use clean running water and soap. Scrub palms, backs of hands, between fingers and under nails for at least 20 seconds. Rinse and dry with a clean towel.</p></article>
+    <article class="topic"><div class="emoji">🚿</div><h3>Body hygiene</h3><p>Bathe regularly as comfortable, clean skin gently, dry skin folds well and wear clean clothes. Avoid products that irritate your skin.</p></article>
+    <article class="topic"><div class="emoji">🪮</div><h3>Hair & scalp care</h3><p>Wash your scalp as needed, rinse products thoroughly and avoid sharing combs. Ask a healthcare professional about persistent itching or unusual hair loss.</p></article>
+    <article class="topic"><div class="emoji">🪥</div><h3>Oral care</h3><p>Brush twice daily with fluoride toothpaste, clean between teeth and arrange regular dental check-ups.</p></article>
+    <article class="topic"><div class="emoji">🧍</div><h3>Posture & confidence</h3><p>Stand comfortably, breathe steadily, speak at a natural pace and prepare for situations that make you nervous. Confidence grows through practice.</p></article>
+    <article class="topic"><div class="emoji">🛏️</div><h3>Sleep routine</h3><p>Try a consistent bedtime and wake-up time, make your room comfortable and reduce stimulating screen use close to bedtime.</p></article>
+  </div>
+</section>
+
+<section class="section" id="library">
+  <div class="section-head"><div><h2>Common health topics</h2><p class="muted">General learning information—not diagnosis or treatment instructions.</p></div></div>
+  <div class="topic-grid">
+    <article class="topic"><div class="emoji">🌬️</div><h3>Asthma</h3><p>Asthma can cause wheezing, coughing, chest tightness and breathlessness. Follow your clinician's asthma action plan and use prescribed inhalers exactly as directed.</p></article>
+    <article class="topic"><div class="emoji">🌫️</div><h3>Dust & smoke</h3><p>Dust, smoke, pollution and strong fumes can irritate airways and trigger symptoms. Reduce exposure where possible and ask a clinician about suitable protection.</p></article>
+    <article class="topic"><div class="emoji">👁️</div><h3>Eye discomfort</h3><p>Take breaks during screen use and avoid rubbing your eyes. Sudden vision changes, severe pain, injury or significant redness need prompt medical assessment.</p></article>
+    <article class="topic"><div class="emoji"><div class="emoji">🫁</div></div><h3>Chest & lung symptoms</h3><p>Persistent cough, wheezing or breathing difficulty should be assessed by a healthcare professional. Severe breathing difficulty or chest pain is an emergency.</p></article>
+    <article class="topic"><div class="emoji">💪</div><h3>Muscle cramps</h3><p>Gentle stretching and rest may help an occasional cramp. Repeated, severe or unexplained cramps, weakness or swelling should be discussed with a clinician.</p></article>
+    <article class="topic"><div class="emoji">🍎</div><h3>Everyday wellbeing</h3><p>Regular meals, hydration, movement and a consistent sleep routine support general health. Persistent symptoms deserve professional advice.</p></article>
+  </div>
+  <div class="safety"><strong>Important medical safety information:</strong> Arovyne is a reminder and education tool, not a doctor or diagnostic service. There is no single home cure for asthma or other medical conditions. Never start, stop or change a medicine dose based on this website; follow your doctor or pharmacist's instructions. Seek emergency medical help for severe breathing difficulty, severe chest pain, fainting or another urgent symptom.</div>
+</section>
+
+<section class="section" id="body-care">
+  <div class="section-head">
+    <div>
+      <h2>Body Care & Organ Health</h2>
+      <p class="muted">Explore four simple health diagrams and learn how to care for yourself.</p>
+    </div>
+  </div>
+
+  <div class="topic-grid">
+
+    <!-- ORAL CARE -->
+    <article class="topic">
+      <div style="text-align:center;padding:12px">
+        <svg viewBox="0 0 200 150" width="160" height="120" xmlns="http://www.w3.org/2000/svg">
+          <path d="M45 35 Q100 5 155 35 Q170 65 145 115 Q130 140 115 105 Q100 75 85 105 Q70 140 55 115 Q30 65 45 35Z" fill="#fca5a5" stroke="#be5454" stroke-width="4"/>
+          <path d="M60 35 Q100 20 140 35 L132 65 Q100 80 68 65Z" fill="#fff" stroke="#d6d3d1" stroke-width="3"/>
+          <path d="M72 40 L75 65 M92 35 L93 70 M112 35 L110 70 M130 40 L125 65" stroke="#cbd5e1" stroke-width="2"/>
+        </svg>
+      </div>
+      <h3>🦷 Oral Care</h3>
+      <p>Brush twice daily with fluoride toothpaste, clean between your teeth and visit a dentist regularly.</p>
+    </article>
+
+    <!-- HAIR CARE -->
+    <article class="topic">
+      <div style="text-align:center;padding:12px">
+        <svg viewBox="0 0 200 150" width="160" height="120" xmlns="http://www.w3.org/2000/svg">
+          <path d="M55 125 Q35 70 55 35 Q75 5 110 20 Q155 25 150 90 L140 125Z" fill="#334155"/>
+          <ellipse cx="100" cy="80" rx="37" ry="48" fill="#f3c7a6"/>
+          <path d="M63 65 Q65 15 110 22 Q145 25 139 68 Q120 43 90 48 Q75 50 63 65Z" fill="#334155"/>
+          <path d="M82 92 Q100 100 118 92" stroke="#9a5b45" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>💇 Hair Care</h3>
+      <p>Handle hair gently, avoid excessive heat and use products suitable for your hair. Avoid pulling hair tightly.</p>
+    </article>
+
+    <!-- SCALP CARE -->
+    <article class="topic">
+      <div style="text-align:center;padding:12px">
+        <svg viewBox="0 0 200 150" width="160" height="120" xmlns="http://www.w3.org/2000/svg">
+          <path d="M35 95 Q45 35 100 30 Q155 35 165 95" fill="#334155" stroke="#1e293b" stroke-width="4"/>
+          <path d="M45 95 Q100 65 155 95" fill="none" stroke="#f0c4a2" stroke-width="22"/>
+          <path d="M60 85 L50 60 M80 78 L75 48 M100 75 L100 42 M120 78 L125 48 M140 85 L150 60" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="75" cy="92" r="3" fill="#16a34a"/>
+          <circle cx="100" cy="88" r="3" fill="#16a34a"/>
+          <circle cx="125" cy="92" r="3" fill="#16a34a"/>
+        </svg>
+      </div>
+      <h3>🧴 Scalp Care</h3>
+      <p>Clean your scalp as needed, rinse shampoo thoroughly and avoid sharing combs. Ask a healthcare professional about persistent itching or irritation.</p>
+    </article>
+
+    <!-- CHEST AND LUNGS -->
+    <article class="topic">
+      <div style="text-align:center;padding:12px">
+        <svg viewBox="0 0 200 150" width="160" height="120" xmlns="http://www.w3.org/2000/svg">
+          <path d="M100 10 V65 M100 48 L78 70 M100 48 L122 70" stroke="#087b45" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M88 58 C68 45 55 70 43 100 C28 135 52 145 75 130 C90 120 92 95 92 75Z" fill="#bbf7d0" stroke="#16a34a" stroke-width="3"/>
+          <path d="M112 58 C132 45 145 70 157 100 C172 135 148 145 125 130 C110 120 108 95 108 75Z" fill="#bbf7d0" stroke="#16a34a" stroke-width="3"/>
+        </svg>
+      </div>
+      <h3> Chest & Lungs</h3>
+      <p>Your lungs take oxygen into your body and remove carbon dioxide when you breathe. Avoid smoke and follow medical advice for breathing problems.</p>
+    </article>
+
+  </div>
+
+  <div class="safety">
+    <strong>Health note:</strong> These diagrams are simple educational illustrations, not medical images or diagnostic tools. Seek medical help for persistent symptoms or breathing difficulties.
+  </div>
+</section>
+<img src="https://em-content.zobj.net/source/apple/391/lungs_1fac1.png"
+     alt="Lungs"
+     style="width:90px;height:90px;object-fit:contain;">
+     <section id="healthLibrary">
+  <h2>📚 Arovyne Health Library</h2>
+  <p>Explore health topics and learn how to stay healthy.</p>
+
+  <div class="topic">
+    <h3>🤕 Headache & Migraine</h3>
+    <p>Learn about common causes, symptoms, triggers, prevention and when to seek medical advice.</p>
+  </div>
+
+  <div class="topic">
+    <h3>🌡️ Fever</h3>
+    <p>Understand fever, possible causes, home care, prevention and warning signs.</p>
+  </div>
+
+  <div class="topic">
+    <h3>😴 Sleep Health</h3>
+    <p>Learn about sleep habits, common sleep problems and ways to improve sleep.</p>
+  </div>
+
+  <div class="topic">
+    <h3>🧠 Stress Management</h3>
+    <p>Understand stress, common triggers and healthy coping techniques.</p>
+  </div>
+
+  <div class="topic">
+    <h3>🥗 Nutrition</h3>
+    <p>Explore balanced nutrition, healthy food choices and hydration.</p>
+  </div>
+</section>
+<section class="water-tracker">
+  <h2>💧 Water Tracker</h2>
+  <p>Today's Water Intake</p>
+
+  <h3 id="waterCount">0 / 8 Glasses</h3>
+
+  <button onclick="addWater()">+ Add Glass</button>
+  <button onclick="resetWater()">Reset</button>
+</section>
+
+<script>
+let glasses = 0;
+
+function addWater() {
+  if (glasses < 8) {
+    glasses++;
+    document.getElementById("waterCount").innerText =
+      glasses + " / 8 Glasses";
+  }
+}
+
+function resetWater() {
+  glasses = 0;
+  document.getElementById("waterCount").innerText =
+    "0 / 8 Glasses";
+}
+</script>
+<section>
+</section>
+<script>
+function checkQuiz() {
+  const selected = document.querySelector('input[name="answer"]:checked');
+  const result = document.getElementById("quizResult");
+
+  if (!selected) {
+    result.textContent = "Please select an answer!";
+    return;
+  }
+
+  if (selected.value === "B") {
+    result.textContent = "Correct! Calcium helps build strong bones. 🎉";
+  } else {
+    result.textContent = "Not quite! The correct answer is Calcium.";
+  }
+}
+</script>
+
+<style>
+.health-quiz {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 25px;
+  background: #141420;
+  color: #aee213;
+  border: 1px solid #88888855;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.health-quiz h2 {
+  color: #159b68;
+}
+
+.quiz-option {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #159b68;
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.quiz-option.selected {
+  background: #159b6830;
+  border: 2px solid #159b68;
+}
+
+.quiz-btn {
+  padding: 12px 22px;
+  margin: 10px;
+  border: none;
+  border-radius: 9px;
+  background: #159b68;
+  color: white;
+  cursor: pointer;
+}
+
+#quizResult {
+  font-weight: bold;
+}
+</style>
+<section class="health-quiz">
+  <h2>🧠 Health Quiz</h2>
+  <p>Test your health knowledge!</p>
+
+  <h3 id="questionNumber">Question 1 of 20</h3>
+  <h3 id="quizQuestion"></h3>
+
+  <div id="quizOptions"></div>
+
+  <button class="quiz-btn" id="submitBtn" onclick="checkAnswer()">
+    Submit Answer
+  </button>
+
+  <button class="quiz-btn" id="nextBtn"
+    onclick="nextQuestion()" hidden>
+    Next Question
+  </button>
+
+  <p id="quizResult"></p>
+  <h3 id="quizScore">Score: 0</h3>
+</section>
+
+<script>
+const questions = [
+["Which nutrient helps build strong bones?",["Vitamin C","Calcium","Iron","Sugar"],1],
+["Which organ pumps blood?",["Lungs","Brain","Heart","Stomach"],2],
+["Which organ helps us breathe?",["Lungs","Kidneys","Liver","Heart"],0],
+["Which vitamin is found in oranges?",["Vitamin A","Vitamin C","Vitamin D","Vitamin K"],1],
+["Which food is rich in protein?",["Eggs","Candy","Soda","Chips"],0],
+["How many permanent teeth do most adults have?",["20","24","32","40"],2],
+["Which organ controls the body?",["Heart","Brain","Lungs","Stomach"],1],
+["What should you do before eating?",["Wash hands","Skip washing","Touch your face","Nothing"],0],
+["Which drink helps prevent dehydration?",["Soda","Water","Coffee","Energy drinks"],1],
+["Which mineral supports healthy bones?",["Iron","Calcium","Sodium","Iodine"],1],
+["Which organ filters blood and makes urine?",["Kidneys","Lungs","Heart","Brain"],0],
+["Which food is rich in fibre?",["Whole grains","Candy","Soda","Butter"],0],
+["Which sense uses the eyes?",["Hearing","Smell","Sight","Taste"],2],
+["What protects your head during cycling?",["Helmet","Cap","Scarf","Gloves"],0],
+["Which habit supports good sleep?",["Regular bedtime","Late-night screens","Too much caffeine","Skipping rest"],0],
+["What is first aid?",["Basic immediate help","A type of food","A sport","A sleep routine"],0],
+["Which organ helps digest food?",["Stomach","Heart","Lungs","Brain"],0],
+["Which vitamin can the body make with sunlight?",["Vitamin A","Vitamin B12","Vitamin C","Vitamin D"],3],
+["What do red blood cells carry?",["Oxygen","Sound","Light","Food"],0],
+["Which activity supports heart health?",["Walking","Sitting all day","Skipping sleep","Avoiding movement"],0]
+];
+
+let current = 0;
+let score = 0;
+let selected = -1;
+let answered = false;
+
+function showQuestion() {
+  const q = questions[current];
+  selected = -1;
+  answered = false;
+
+  document.getElementById("questionNumber").innerText =
+    "Question " + (current + 1) + " of 20";
+
+  document.getElementById("quizQuestion").innerText = q[0];
+  document.getElementById("quizResult").innerText = "";
+  document.getElementById("submitBtn").hidden = false;
+  document.getElementById("nextBtn").hidden = true;
+
+  const options = document.getElementById("quizOptions");
+  options.innerHTML = "";
+
+  q[1].forEach((option, index) => {
+    const btn = document.createElement("button");
+    btn.className = "quiz-option";
+    btn.innerText = option;
+
+    btn.onclick = function() {
+      if (answered) return;
+      selected = index;
+
+      document.querySelectorAll(".quiz-option").forEach(b =>
+        b.classList.remove("selected")
+      );
+
+      btn.classList.add("selected");
+    };
+
+    options.appendChild(btn);
+  });
+}
+
+function checkAnswer() {
+  if (answered) return;
+
+  if (selected === -1) {
+    document.getElementById("quizResult").innerText =
+      "Please select an answer!";
+    return;
+  }
+
+  answered = true;
+
+  const correct = questions[current][2];
+
+  if (selected === correct) {
+    score++;
+    document.getElementById("quizResult").innerText =
+      "Correct! Well done!";
+  } else {
+    document.getElementById("quizResult").innerText =
+      "Incorrect! Correct answer: " +
+      questions[current][1][correct];
+  }
+
+  document.getElementById("quizScore").innerText =
+    "Score: " + score;
+
+  document.getElementById("submitBtn").hidden = true;
+  document.getElementById("nextBtn").hidden = false;
+
+  if (current === questions.length - 1) {
+    document.getElementById("nextBtn").innerText = "See Final Score";
+  }
+}
+
+function nextQuestion() {
+  if (current < questions.length - 1) {
+    current++;
+    showQuestion();
+  } else {
+    document.getElementById("questionNumber").innerText = "Quiz Completed!";
+    document.getElementById("quizQuestion").innerText =
+      "Your final score is " + score + " out of 20!";
+    document.getElementById("quizOptions").innerHTML = "";
+    document.getElementById("quizResult").innerText =
+      "Great effort! Keep learning about health.";
+    document.getElementById("nextBtn").hidden = true;
+  }
+}
+
+showQuestion();
+</script>
+</main>
+<footer>color: #16a34a;<span id="year"></span> Arovyne · A little reminder. A healthier day.<br>This website does not replace professional medical care.</footer>
+<!-- Medicine Reminder Popup -->
+<div id="medicinePopup" class="medicine-popup-overlay" hidden>
+  <div class="medicine-popup">  
+    <div class="popup-icon">💊</div>
+    <h2>Medicine Reminder!</h2>
+    <p id="popupMedicineText">
+      It is time to take your medicine.
+    </p>
+    <button id="closeMedicinePopup" class="btn">
+      Ok, Got it.
+    </button>
+  </div>
+</div>
+<script>
+'use strict';
+// AROVYNE THEME SETTINGS
+
+const themePreference = document.getElementById("themePreference");
+
+function applyTheme(mode) {
+  const isDark =
+    mode === "dark" ||
+    (mode === "system" &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+  document.body.classList.toggle("dark-mode", isDark);
+}
+
+const savedTheme = localStorage.getItem("arovyneTheme") || "system";
+
+themePreference.value = savedTheme;
+applyTheme(savedTheme);
+
+themePreference.addEventListener("change", function () {
+  localStorage.setItem("arovyneTheme", this.value);
+  applyTheme(this.value);
+});
+const byId = id => document.getElementById(id);
+const STORAGE = {meds:'medifellow_medicines_v2', habits:'Arovyne_habits_v2'};
+function load(key){try{const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?value:[]}catch{return []}}
+function store(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){say('Could not save: browser storage may be full. Try a smaller photo.');return false}}
+let medicines=load(STORAGE.meds), habits=load(STORAGE.habits), selectedPhoto='';
+function say(message){byId('notice').textContent=message}
+function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function to24(time,period){let [h,m]=time.split(':').map(Number);if(period==='PM'&&h<12)h+=12;if(period==='AM'&&h===12)h=0;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
+function renderMedicines(){
+ const root=byId('medicineList');root.innerHTML='';
+ if(!medicines.length){root.innerHTML='<div class="empty">No medicine reminders yet. Add one to get started.</div>';return}
+ medicines.forEach((med,index)=>{
+  const item=document.createElement('div');item.className='entry';
+  const main=document.createElement('div');main.className='entry-main';
+  if(med.photo){const img=document.createElement('img');img.src=med.photo;img.alt='Medicine photo';main.append(img)}
+  const text=document.createElement('div');text.innerHTML='<strong>'+escapeText(med.name)+'</strong><small>'+escapeText(med.time)+' '+escapeText(med.period)+(med.note?' · '+escapeText(med.note):'')+'</small>';main.append(text);
+  const del=document.createElement('button');del.className='btn danger small';del.textContent='Delete';del.type='button';del.setAttribute('aria-label','Delete '+med.name);del.onclick=()=>{medicines.splice(index,1);if(store(STORAGE.meds,medicines)){renderMedicines();say('Medicine reminder deleted.')}};
+  item.append(main,del);root.append(item);
+ });
+}
+function renderHabits(){
+ const root=byId('habitList');root.innerHTML='';
+ const today=new Date().toLocaleDateString();
+ byId('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+ habits.forEach(h=>{if(h.completedOn!==today)h.completedOn=''});
+ if(!habits.length){root.innerHTML='<div class="empty">No habits added yet.</div>';return}
+ habits.forEach((habit,index)=>{
+  const item=document.createElement('label');item.className='habit'+(habit.completedOn===today?' done':'');
+  const check=document.createElement('input');check.type='checkbox';check.checked=habit.completedOn===today;check.setAttribute('aria-label','Mark '+habit.name+' complete');
+  check.onchange=()=>{habit.completedOn=check.checked?today:'';store(STORAGE.habits,habits);renderHabits()};
+  const content=document.createElement('span');content.innerHTML='<strong>'+escapeText(habit.name)+'</strong><small class="muted" style="display:block">'+escapeText(habit.time)+' '+escapeText(habit.period)+'</small>';
+  const del=document.createElement('button');del.type='button';del.className='btn danger small';del.textContent='×';del.setAttribute('aria-label','Delete '+habit.name);del.onclick=(event)=>{event.preventDefault();habits.splice(index,1);store(STORAGE.habits,habits);renderHabits();};
+  item.append(check,content,del);root.append(item);
+ });
+ store(STORAGE.habits,habits);
+}
+byId('medPhoto').addEventListener('change',event=>{
+ const file=event.target.files&&event.target.files[0];selectedPhoto='';
+ byId('photoPreview').style.display='none';
+ if(!file){byId('photoText').textContent='A small photo can help identify the medicine.';return}
+ if(!file.type.startsWith('image/')){say('Please select an image file.');event.target.value='';return}
+ if(file.size>900*1024){say('Please choose a photo smaller than 900 KB so it can be saved in your browser.');event.target.value='';return}
+ const reader=new FileReader();reader.onload=()=>{selectedPhoto=reader.result;byId('photoPreview').src=selectedPhoto;byId('photoPreview').style.display='block';byId('photoText').textContent=file.name};reader.onerror=()=>say('The photo could not be read.');reader.readAsDataURL(file);
+});
+byId('saveMedicine').addEventListener('click',()=>{
+ const name=byId('medName').value.trim(),time=byId('medTime').value,period=byId('medPeriod').value;
+ if(!name){say('Please enter the medicine name.');byId('medName').focus();return}
+ if(!time){say('Please select a reminder time.');return}
+ medicines.push({id:Date.now()+Math.random(),name,time,period,note:byId('medNote').value.trim(),photo:selectedPhoto});
+ if(store(STORAGE.meds,medicines)){renderMedicines();byId('medName').value='';byId('medNote').value='';byId('medPhoto').value='';byId('photoPreview').style.display='none';byId('photoText').textContent='A small photo can help identify the medicine.';selectedPhoto='';say('Medicine reminder saved on this device.')}
+});
+byId('habitChoice').addEventListener('change',()=>{byId('customWrap').hidden=byId('habitChoice').value!=='Custom habit'});
+byId('addHabit').addEventListener('click',()=>{
+ let name=byId('habitChoice').value;if(name==='Custom habit')name=byId('customHabit').value.trim();
+ const time=byId('habitTime').value,period=byId('habitPeriod').value;
+ if(!name){say('Please enter a name for your custom habit.');byId('customHabit').focus();return}
+ if(!time){say('Please select a habit reminder time.');return}
+ habits.push({id:Date.now()+Math.random(),name,time,period,completedOn:''});
+ if(store(STORAGE.habits,habits)){renderHabits();byId('customHabit').value='';say('Daily habit reminder added.')}
+});
+byId('notifyBtn').addEventListener('click',async()=>{
+ if(!('Notification'in window)){say('This browser does not support notifications.');return}
+ try{const permission=await Notification.requestPermission();say(permission==='granted'?'Browser notifications enabled. Keep this webpage open for reminders.':permission==='denied'?'Notifications are blocked in Chrome site settings.':'Notification permission was not granted.')}catch{say('Could not request notification permission in this browser.')}
+});
+const alreadyAlerted = new Set();
+
+let reminderVoiceInterval = null;
+let reminderVoiceTimeout = null;
+
+function showMedicinePopup(message) {
+  byId('medicinePopup').hidden = false;
+  byId('popupMedicineText').textContent = message;
+
+  // Stop any previous reminder speech
+  window.speechSynthesis.cancel();
+
+  // Speak the reminder repeatedly
+  function repeatVoice() {
+    if (Date.now() >= reminderEndTime) {
+      stopReminderVoice();
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(message);
+    speech.rate = 0.9;
+    speech.pitch = 1;
+
+    window.speechSynthesis.speak(speech);
+  }
+
+  const reminderEndTime = Date.now() + 60000;
+
+  repeatVoice();
+
+  // Repeat every 5 seconds
+  reminderVoiceInterval = setInterval(repeatVoice, 5000);
+
+  // Stop after exactly one minute
+  reminderVoiceTimeout = setTimeout(stopReminderVoice, 60000);
+}
+
+function stopReminderVoice() {
+  clearInterval(reminderVoiceInterval);
+  clearTimeout(reminderVoiceTimeout);
+
+  reminderVoiceInterval = null;
+  reminderVoiceTimeout = null;
+
+  window.speechSynthesis.cancel();
+}
+
+function checkDueReminders() {
+    const now = new Date();
+
+    const current =
+        String(now.getHours()).padStart(2, '0') +
+        ':' +
+        String(now.getMinutes()).padStart(2, '0');
+
+    const date = now.toDateString();
+    const minuteKey = date + ' ' + current;
+
+    if (alreadyAlerted.has(minuteKey)) return;
+
+    const due = [];
+
+    medicines.forEach(m => {
+        if (to24(m.time, m.period) === current) {
+            due.push('It is time to take your medicine: ' + m.name);
+        }
+    });
+
+    habits.forEach(h => {
+        if (to24(h.time, h.period) === current) {
+            due.push('Reminder: ' + h.name);
+        }
+    });
+
+    if (!due.length) return;
+
+    alreadyAlerted.add(minuteKey);
+
+    const message = due.join('. ');
+
+    showMedicinePopup(message);
+
+    if (
+        'Notification' in window &&
+        Notification.permission === 'granted'
+    ) {
+        try {
+            new Notification('Arovyne Medicine Reminder', {
+                body: message
+            });
+        } catch (e) {}
+    }
+
+    say(message);
+}
+byId('closeMedicinePopup').addEventListener('click', () => {
+    byId('medicinePopup').hidden = true;
+});
+renderMedicines();renderHabits();byId('year').textContent=new Date().getFullYear();
+checkDueReminders();setInterval(checkDueReminders,5000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDueReminders()});
+const healthSearch = document.getElementById("healthSearch");
+const noResults = document.getElementById("noResults");
+
+healthSearch.addEventListener("input", function () {
+  const searchText = this.value.toLowerCase().trim();
+  const topics = document.querySelectorAll(".topic");
+  let visibleCount = 0;
+
+  topics.forEach(function (topic) {
+    const match = topic.textContent.toLowerCase().includes(searchText);
+
+    topic.style.display = match ? "block" : "none";
+
+    if (match) visibleCount++;
+  });
+
+  noResults.style.display =
+    visibleCount === 0 ? "block" : "none";
+});
+const TRACKER_KEY='Arovyne_tracker_v1';
+function todayKey(){return new Date().toLocaleDateString('en-CA')}
+function loadTracker(){
+ try{const saved=JSON.parse(localStorage.getItem(TRACKER_KEY)||'null')||{};return {...saved,day:saved.day||todayKey(),steps:Number(saved.steps)||0,water:Number(saved.water)||0,active:Number(saved.active)||0,stepGoal:Number(saved.stepGoal)||6000,waterGoal:Number(saved.waterGoal)||2000}}
+ catch{return {day:todayKey(),steps:0,water:0,active:0,stepGoal:6000,waterGoal:2000}}
+}
+let tracker=loadTracker();
+function persistTracker(){try{localStorage.setItem(TRACKER_KEY,JSON.stringify(tracker));return true}catch{say('Could not save tracker data in this browser.');return false}}
+function rollTrackerDay(){if(tracker.day!==todayKey()){tracker.day=todayKey();tracker.steps=0;tracker.water=0;tracker.active=0;persistTracker()}}
+function renderTracker(){
+ rollTrackerDay();
+ const steps=Math.max(0,tracker.steps),water=Math.max(0,tracker.water),active=Math.max(0,tracker.active);
+ const calories=Math.round(steps*.04); // broad illustrative estimate only
+ const distance=steps*.0007; // illustrative 0.7 m average step
+ const stepPct=Math.min(100,Math.round(steps/Math.max(1,tracker.stepGoal)*100));
+ const waterPct=Math.min(100,Math.round(water/Math.max(1,tracker.waterGoal)*100));
+ byId('stepValue').textContent=steps.toLocaleString();
+ byId('calorieValue').textContent=calories.toLocaleString()+' kcal';
+ byId('distanceValue').textContent=distance.toFixed(2)+' km';
+ byId('waterValue').textContent=water.toLocaleString()+' ml';
+ byId('activeValue').textContent=active.toLocaleString()+' min';
+ byId('goalPercent').textContent=stepPct+'%';
+ byId('stepBar').style.width=stepPct+'%';byId('waterBar').style.width=waterPct+'%';
+ byId('stepGoalText').textContent='Daily goal: '+tracker.stepGoal.toLocaleString()+' steps';
+ byId('waterGoalText').textContent='Daily goal: '+tracker.waterGoal.toLocaleString()+' ml';
+ byId('stepGoal').value=tracker.stepGoal;byId('waterGoal').value=tracker.waterGoal;
+}
+function numericInput(id,max){const n=Number(byId(id).value);return Number.isFinite(n)&&Number.isInteger(n)&&n>0&&n<=max?n:null}
+byId('addSteps').addEventListener('click',()=>{const n=numericInput('stepInput',100000);if(!n){say('Enter a whole step amount between 1 and 100,000.');return}rollTrackerDay();tracker.steps=Math.min(1000000,tracker.steps+n);persistTracker();renderTracker();byId('stepInput').value='';say('Steps added.')});
+byId('setSteps').addEventListener('click',()=>{const n=numericInput('stepInput',1000000);if(n===null){say('Enter a whole step total between 1 and 1,000,000.');return}rollTrackerDay();tracker.steps=n;persistTracker();renderTracker();byId('stepInput').value='';say('Step total updated.')});
+byId('stepGoal').addEventListener('change',()=>{const n=numericInput('stepGoal',100000);if(!n){say('Enter a step goal between 100 and 100,000.');byId('stepGoal').value=tracker.stepGoal;return}tracker.stepGoal=n;persistTracker();renderTracker()});
+byId('addWater').addEventListener('click',()=>{const n=numericInput('waterAmount',5000);if(!n){say('Enter a water amount between 1 and 5,000 ml.');return}rollTrackerDay();tracker.water=Math.min(20000,tracker.water+n);persistTracker();renderTracker();say(n+' ml water logged.')});
+byId('removeWater').addEventListener('click',()=>{const n=numericInput('waterAmount',5000);if(!n){say('Enter the amount you want to undo.');return}rollTrackerDay();tracker.water=Math.max(0,tracker.water-n);persistTracker();renderTracker();say('Water amount adjusted.')});
+byId('waterGoal').addEventListener('change',()=>{const n=numericInput('waterGoal',10000);if(!n){say('Enter a water goal between 100 and 10,000 ml.');byId('waterGoal').value=tracker.waterGoal;return}tracker.waterGoal=n;persistTracker();renderTracker()});
+byId('addActive').addEventListener('click',()=>{const n=numericInput('activeInput',1440);if(!n){say('Enter activity minutes between 1 and 1,440.');return}rollTrackerDay();tracker.active=Math.min(1440,tracker.active+n);persistTracker();renderTracker();byId('activeInput').value='';say('Active minutes added.')});
+byId('resetTracker').addEventListener('click',()=>{if(!confirm("Reset today's steps, water and active minutes?"))return;rollTrackerDay();tracker.steps=0;tracker.water=0;tracker.active=0;persistTracker();renderTracker();say("Today's tracker totals have been reset.")});
+renderTracker();
+setInterval(()=>{if(tracker.day!==todayKey())renderTracker()},60000);
+
+</script>
+<section id="chestLungs" style="padding:25px; margin:20px 0;">
+  <h2><img src="https://em-content.zobj.net/source/apple/391/lungs_1fac1.png"
+     alt="Lungs"
+     style="width:90px;height:90px;object-fit:contain;"> Chest & Lungs</h2>
+  <p>Explore how your lungs work and how to care for your breathing health.</p>
+
+  <div class="card" style="padding:20px;">
+    <div style="text-align:center;padding:15px">
+<svg viewBox="0 0 200 150" width="220" height="180" xmlns="http://www.w3.org/2000/svg">
+<path d="M100 10 V65 M100 48 L78 70 M100 48 L122 70" stroke="#087b45" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M88 58 C68 45 55 70 43 100 C28 135 52 145 75 130 C90 120 92 95 92 75Z" fill="#bbf7d0" stroke="#16a34a" stroke-width="3"/>
+<path d="M112 58 C132 45 145 70 157 100 C172 135 148 145 125 130 C110 120 108 95 108 75Z" fill="#bbf7d0" stroke="#16a34a" stroke-width="3"/>
+</svg>
+</div>
+    <h3>How do lungs work?</h3>
+    <p>Your lungs help your body take in oxygen and remove carbon dioxide when you breathe.</p>
+  </div>
+
+  <div class="card" style="padding:20px;margin-top:15px;">
+    <h3>🌿 Lung Health Tips</h3>
+    <ul>
+      <li>Avoid smoking and second-hand smoke.</li>
+      <li>Keep indoor spaces well ventilated.</li>
+      <li>Stay physically active in ways comfortable for you.</li>
+      <li>Follow medical advice if you have breathing problems.</li>
+    </ul>
+  </div>
+
+  <div class="card" style="padding:20px;margin-top:15px;">
+    <h3>⚠️ When to seek help</h3>
+    <p>Persistent coughing, wheezing or unusual breathlessness should be discussed with a healthcare professional. Severe difficulty breathing needs emergency medical attention.</p>
+  </div>
+
+  <button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    ↑ Back to Top
+  </button>
+</section>
+<script>
+const search = document.getElementById("healthSearch");
+const box = document.getElementById("suggestions");
+
+const items = [
+  "Asthma",
+  "Dust & Smoke",
+  "Eye Discomfort",
+  "Chest & Lung Symptoms",
+  "Muscle Cramps",
+  "Everyday Wellbeing",
+  "Healthy Food",
+  "Water Intake",
+  "Daily Exercise",
+  "Sleep Routine",
+  "Mental Health",
+  "Medicine Reminder",
+  "Personal Hygiene",
+  "Stress Management",
+  "Nutrition",
+  "Fever",
+  "Headache & Migraine"
+];
+
+search.addEventListener("input", function() {
+  const value = this.value.toLowerCase().trim();
+  box.innerHTML = "";
+
+  if (!value) return;
+
+  const matches = items.filter(item =>
+    item.toLowerCase().includes(value)
+  );
+
+  matches.forEach(item => {
+    const option = document.createElement("div");
+    option.textContent = item;
+
+    option.onclick = function() {
+      search.value = item;
+      box.innerHTML = "";
+      search.dispatchEvent(new Event("input"));
+    };
+
+    box.appendChild(option);
+  });
+});
+<script>
+function updateWellnessScore() 
+<script>
+function updateWellnessScore() {
+  const checks = document.querySelectorAll(".wellnessCheck");
+  const completed = [...checks].filter(box => box.checked).length;
+  const score = completed * 25;
+
+  document.getElementById("wellnessNumber").textContent = score;
+
+  document.getElementById("wellnessMessage").textContent =
+    "You completed " + completed + " out of 4 habits.";
+
+  const today = new Date();
+  const key = today.getFullYear() + "-" +
+    String(today.getMonth() + 1).padStart(2, "0") + "-" +
+    String(today.getDate()).padStart(2, "0");
+
+  const records = JSON.parse(
+    localStorage.getItem("arovyneWeeklyData") || "{}"
+  );
+
+  records[key] = score;
+  localStorage.setItem("arovyneWeeklyData", JSON.stringify(records));
+
+  renderWeeklyReport();
+}
+
+document.querySelectorAll(".wellnessCheck").forEach(box => {
+  box.addEventListener("change", updateWellnessScore);
+});
+</script>
+<!-- AROVYNE DAILY WELLNESS SCORE -->
+<section class="wellness-score">
+  <h2>🌿 Daily Wellness Score</h2>
+  <p>Track your healthy habits today!</p>
+
+  <div class="score-circle">
+    <span id="wellnessNumber">0</span>
+    <small>/ 100</small>
+  </div>
+
+  <label><input type="checkbox" class="wellnessCheck"> 💧 Drank enough water</label>
+  <label><input type="checkbox" class="wellnessCheck"> 😴 Got enough sleep</label>
+  <label><input type="checkbox" class="wellnessCheck"> 🚶 Did some physical activity</label>
+  <label><input type="checkbox" class="wellnessCheck"> 😊 Checked in with my mood</label>
+
+  <p id="wellnessMessage">Complete your daily habits to earn points!</p>
+</section>
+
+<style>
+.wellness-score {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 18px;
+  background: #e9f7ef;
+  color: #18372a;
+  text-align: center;
+  box-shadow: 0 4px 15px #0002;
+}
+
+.wellness-score h2,
+.wellness-score p {
+  color: inherit;
+}
+
+.score-circle {
+  width: 120px;
+  height: 120px;
+  border: 8px solid #16a34a;
+  border-radius: 50%;
+  margin: 20px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.score-circle small {
+  font-size: 14px;
+}
+
+.wellness-score label {
+  display: block;
+  text-align: left;
+  margin: 14px 0;
+  color: inherit;
+}
+
+body.dark-mode .wellness-score {
+  background: #192820;
+  color: white;
+}
+</style>
+
+<script>
+<!-- AROVYNE WEEKLY HEALTH REPORT -->
+<section class="weekly-report">
+  <h2>📊 Weekly Health Report</h2>
+  <p>Your wellness progress this week</p>
+
+  <div class="weekly-stats">
+    <div>
+      <h3 id="weeklyAverage">0</h3>
+      <p>Average Score</p>
+    </div>
+    <div>
+      <h3 id="weeklyHabits">0</h3>
+      <p>Habits Completed</p>
+    </div>
+  </div>
+
+  <h3>Last 7 Days Progress</h3>
+  <div id="weeklyChart" class="weekly-chart"></div>
+
+  <p id="weeklyMessage">Start completing your daily habits!</p>
+</section>
+
+<style>
+.weekly-report {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 18px;
+  background: #e9f7ef;
+  color: #18372a;
+  text-align: center;
+  box-shadow: 0 4px 15px #0002;
+}
+
+.weekly-report h2,
+.weekly-report h3,
+.weekly-report p {
+  color: inherit;
+}
+
+.weekly-stats {
+  display: flex;
+  justify-content: space-around;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.weekly-stats div {
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 12px;
+  flex: 1;
+}
+
+.weekly-stats h3 {
+  color: #16a34a;
+  font-size: 26px;
+}
+
+.weekly-chart {
+  height: 150px;
+  display: flex;
+  align-items: end;
+  justify-content: space-around;
+  gap: 8px;
+  border-bottom: 2px solid #16a34a;
+  padding: 10px 0;
+}
+
+.weekly-bar {
+  flex: 1;
+  min-width: 10px;
+  background: #16a34a;
+  border-radius: 6px 6px 0 0;
+  position: relative;
+}
+
+.weekly-bar span {
+  position: absolute;
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+}
+
+body.dark-mode .weekly-report {
+  background: #192820;
+  color: white;
+}
+
+body.dark-mode .weekly-stats div {
+  background: #263b30;
+}
+</style>
+
+<script>
+function renderWeeklyReport() {
+  const records = JSON.parse(
+    localStorage.getItem("arovyneWeeklyData") || "{}"
+  );
+
+  const chart = document.getElementById("weeklyChart");
+  chart.innerHTML = "";
+
+  let total = 0;
+  let habits = 0;
+
+  for (let i = 6; i >= 0; i--) {
+    const date = new Date();
+    date.setDate(date.getDate() - i);
+
+    const key = date.getFullYear() + "-" +
+      String(date.getMonth() + 1).padStart(2, "0") + "-" +
+      String(date.getDate()).padStart(2, "0");
+
+    const score = records[key] || 0;
+    total += score;
+    habits += score / 25;
+
+    const bar = document.createElement("div");
+    bar.className = "weekly-bar";
+    bar.style.height = Math.max(score, 3) + "%";
+    bar.innerHTML = "<span>" + date.getDate() + "</span>";
+    bar.title = score + "/100";
+    chart.appendChild(bar);
+  }
+
+  document.getElementById("weeklyAverage").textContent =
+    Math.round(total / 7);
+
+  document.getElementById("weeklyHabits").textContent = habits;
+
+  document.getElementById("weeklyMessage").textContent =
+    total === 0
+      ? "Start completing your daily habits!"
+      : "Your weekly report is updated. Keep it up!";
+}
+
+renderWeeklyReport();
+</script>
+</body>
+</html>
